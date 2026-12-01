@@ -41,7 +41,8 @@ class DAO:
         return None
 
     def get_collegamenti(self,anno):
-
+        self.dict_collegamenti.clear()
+        self.list_collegamenti.clear()
         cnx = DBConnect.get_connection()
 
         if cnx is None:
