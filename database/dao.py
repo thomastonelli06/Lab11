@@ -41,7 +41,7 @@ class DAO:
 
 
 
-        return None
+
 
     def get_collegamenti(self,anno):
         self.dict_collegamenti.clear()
