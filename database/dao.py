@@ -9,6 +9,7 @@ class DAO:
         self.lista_stazioni = []
 
         self.dict_collegamenti = {}
+        self.list_collegamenti = []
 
 
     """
@@ -51,12 +52,13 @@ class DAO:
                    FROM tratta 
                    WHERE anno <= %s'''
         cursor = cnx.cursor(dictionary=True)
-        cursor.execute(query, anno,)
+        cursor.execute(query, (anno,))
         for row in cursor:
             staz1 = self.dict_stazioni[row["id_stazione1"]]  #recupero oggetti stazione
             staz2 = self.dict_stazioni[row["id_stazione2"]]
             tratta = Tratta(row['id'], staz1,staz2, row['distanza'], row['tipo'], row['durata'], row['anno'])
             self.dict_collegamenti[row["id"]] = tratta
+            self.list_collegamenti.append(tratta)
 
         return None
 

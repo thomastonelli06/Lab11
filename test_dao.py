@@ -1,4 +1,5 @@
 from database.dao import DAO
+dao = DAO()
+dao.get_stazioni()
+dao.get_collegamenti(1960)
 
-DAO().get_stazioni()
-print(DAO().dict_stazioni)

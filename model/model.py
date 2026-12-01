@@ -5,6 +5,10 @@ from database.dao import DAO
 class Model:
     def __init__(self):
         self.G = nx.Graph()
+        self.dao = DAO()
+
+
+
 
     def build_graph(self, year: int):
         """
@@ -15,12 +19,19 @@ class Model:
         """
         # TODO
 
+        self.dao.get_collegamenti(year)
+        nodi = self.dao.lista_stazioni
+        collegamenti = self.dao.dict_collegamenti
+
+
+
     def get_nodes(self):
         """
         Restituisce la lista delle stazioni presenti nel grafo.
         :return: lista delle stazioni presenti nel grafo.
         """
-        # TODO
+
+
 
     def get_num_neighbors(self, node):
         """
