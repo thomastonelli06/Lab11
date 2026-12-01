@@ -1,5 +1,6 @@
 from database.DB_connect import DBConnect
 from model.stazione import Stazione
+from model.tratta import Tratta
 
 
 class DAO:
@@ -46,16 +47,18 @@ class DAO:
             print("non connesso")
             return None
 
-        query = '''SELECT t.id, t.id_stazione1, t.id_stazione2 
-                   FROM tratta t 
-                   WHERE stazione.anno <= %s'''
+        query = '''SELECT id, id_stazione1, id_stazione2, distanza, tipo, durata, anno 
+                   FROM tratta 
+                   WHERE anno <= %s'''
         cursor = cnx.cursor(dictionary=True)
         cursor.execute(query, anno,)
         for row in cursor:
-            staz1 = self.dict_stazioni['id_stazione1']  #recupero oggetti stazione
-            staz2 = self.dict_stazioni['id_stazione2']
+            staz1 = self.dict_stazioni[row["id_stazione1"]]  #recupero oggetti stazione
+            staz2 = self.dict_stazioni[row["id_stazione2"]]
+            tratta = Tratta(row['id'], staz1,staz2, row['distanza'], row['tipo'], row['durata'], row['anno'])
+            self.dict_collegamenti[row["id"]] = tratta
 
-
+        return None
 
 
 

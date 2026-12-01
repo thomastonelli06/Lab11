@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import time
+from datetime import time, timedelta
 
 from model.stazione import Stazione
 
@@ -11,7 +11,7 @@ class Tratta:
     id_stazione2 : Stazione
     distanza : float
     tipo : str
-    durata : time
+    durata : timedelta
     anno : int
 
     def __str__(self):
