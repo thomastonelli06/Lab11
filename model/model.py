@@ -7,6 +7,7 @@ class Model:
     def __init__(self):
         self.G = nx.Graph()
         self.dao = DAO()
+        self._stazioni_raggiungibili = []
 
 
 
@@ -77,5 +78,36 @@ class Model:
 
         # TODO
         #metodo con bfs
+        '''
+        staz_raggiungibili = []
         albero = nx.bfs_tree(self.G, start)
-        return albero
+        for nodo in albero.nodes:  #faccio questo per togliere il la stazione start di partenza dal grafo bfs
+            if nodo != start:
+                staz_raggiungibili.append(nodo)
+        return staz_raggiungibili
+        '''
+
+
+        #metodo ricorsivo
+        self._stazioni_raggiungibili.clear()
+        self.ricorsione_dfs(start)
+        return self._stazioni_raggiungibili[1:]
+
+
+
+    def ricorsione_dfs(self,start):
+        if start in self._stazioni_raggiungibili:
+            return
+        else:
+            self._stazioni_raggiungibili.append(start)
+            vicini = nx.neighbors(self.G, start)
+            for staz in vicini:
+                if staz not in self._stazioni_raggiungibili:
+                    self.ricorsione_dfs(staz)
+
+
+
+
+
+
+
