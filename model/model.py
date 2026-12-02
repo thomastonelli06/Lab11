@@ -76,3 +76,6 @@ class Model:
         """
 
         # TODO
+        #metodo con bfs
+        albero = nx.bfs_tree(self.G, start)
+        return albero
